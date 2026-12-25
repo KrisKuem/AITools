@@ -124,6 +124,14 @@ ul.sublist input[type=checkbox]{width:20px;height:20px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 button.action-btn{font:inherit;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;cursor:pointer}
 footer{margin-top:24px;font-size:13px;color:var(--muted)}
+/* Reihenfolge + Tag A/B */
+.mv-btn{background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:15px;width:36px;height:36px;cursor:pointer}
+.mv-btn:disabled{opacity:.35;cursor:default}
+.ab-row{display:flex;align-items:center;gap:10px;margin:10px 0 0 36px;font-size:15px;color:var(--muted)}
+.ab-seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ab-seg button{font:inherit;font-size:14px;padding:7px 14px;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
+.ab-seg button[aria-pressed=true]{background:var(--dawn);color:#1d2a3a;font-weight:700}
+.ab-tag{display:inline-block;font-size:11px;border-radius:999px;padding:0 7px;margin-left:6px;border:1px solid var(--dawn);color:var(--muted);vertical-align:1px}
 </style>
 </head>
 <body>
@@ -186,7 +194,7 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
         <li data-id="tib-situps" data-cfg="tib-situps">
           <input type="checkbox" id="c-tib-situps">
           <label for="c-tib-situps">
-            <span class="item-text" id="situp-title">Weighted Sit-ups &#215; 21</span>
+            <span class="item-text" id="situp-title">Toes to Bar &#215; 21</span>
             <span class="item-detail" id="situp-detail"></span>
           </label>
         </li>
@@ -199,6 +207,80 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
         <li data-id="tib-dogcobra" data-cfg="tib-dogcobra">
           <input type="checkbox" id="c-tib-dogcobra">
           <label for="c-tib-dogcobra"><span class="item-text">Down Dog to Cobra &#215; 10</span></label>
+        </li>
+
+        <li data-id="tib-hip9090" data-cfg="tib-hip9090">
+          <input type="checkbox" id="c-tib-hip9090">
+          <label for="c-tib-hip9090">
+            <span class="item-text">90/90 H&#252;fte &#8212; Scheibenwischer &#215; 10/Seite</span>
+            <span class="item-detail">Aufrecht sitzen, F&#252;&#223;e breit, beide Knie langsam von Seite zu Seite legen</span>
+          </label>
+        </li>
+
+        <li data-id="tib-wgs" data-cfg="tib-wgs">
+          <input type="checkbox" id="c-tib-wgs">
+          <label for="c-tib-wgs"><span class="item-text">World&#8217;s Greatest Stretch &#215; 5/Seite</span></label>
+        </li>
+
+        <li data-id="tib-airsq" data-cfg="tib-airsq">
+          <input type="checkbox" id="c-tib-airsq">
+          <label for="c-tib-airsq"><span class="item-text">Air Squats &#215; 21</span></label>
+        </li>
+
+        <li data-id="tib-calf" data-cfg="tib-calf">
+          <input type="checkbox" id="c-tib-calf">
+          <label for="c-tib-calf">
+            <span class="item-text">Wadenheben &#215; 21</span>
+            <span class="item-detail">Langsam hoch, oben kurz halten, kontrolliert ab</span>
+          </label>
+        </li>
+
+        <li data-id="tib-shortfoot" data-cfg="tib-shortfoot" data-ab="A">
+          <input type="checkbox" id="c-tib-shortfoot">
+          <label for="c-tib-shortfoot">
+            <span class="item-text">Short Foot &#8212; 2 &#215; 10/Fu&#223;, 5 s halten<span class="ab-tag">Tag A</span></span>
+            <span class="item-detail">Barfu&#223; das Fu&#223;gew&#246;lbe anheben, ohne die Zehen zu krallen</span>
+          </label>
+        </li>
+
+        <li data-id="tib-singleleg" data-cfg="tib-singleleg" data-ab="A">
+          <input type="checkbox" id="c-tib-singleleg">
+          <label for="c-tib-singleleg">
+            <span class="item-text">Einbeinstand barfu&#223; &#8212; 3 &#215; 30 s/Seite<span class="ab-tag">Tag A</span></span>
+            <span class="item-detail">Knie leicht gebeugt, Fu&#223; gerade, Augen offen</span>
+          </label>
+        </li>
+
+        <li data-id="tib-deadbug" data-cfg="tib-deadbug" data-ab="A">
+          <input type="checkbox" id="c-tib-deadbug">
+          <label for="c-tib-deadbug">
+            <span class="item-text">Dead Bug &#8212; 2 &#215; 8/Seite<span class="ab-tag">Tag A</span></span>
+            <span class="item-detail">Arm und Bein gegengleich langsam ablassen, lang ausatmen, R&#252;cken bleibt am Boden</span>
+          </label>
+        </li>
+
+        <li data-id="tib-stepdown" data-cfg="tib-stepdown" data-ab="B">
+          <input type="checkbox" id="c-tib-stepdown">
+          <label for="c-tib-stepdown">
+            <span class="item-text">Step-down vom Yoga-Block &#8212; 2 &#215; 8/Bein<span class="ab-tag">Tag B</span></span>
+            <span class="item-detail">Standfu&#223; flach auf dem Block, nah an der Kante. Knie &#252;ber dem 2. Zeh. Zehen vom freien Fu&#223; anziehen, Ferse tippt nur kurz auf.</span>
+          </label>
+        </li>
+
+        <li data-id="tib-ktwload" data-cfg="tib-ktwload" data-ab="B">
+          <input type="checkbox" id="c-tib-ktwload">
+          <label for="c-tib-ktwload">
+            <span class="item-text">Knie-zur-Wand mit Gewicht &#8212; 2 &#215; 10/Seite, Start 10 kg<span class="ab-tag">Tag B</span></span>
+            <span class="item-detail">Fu&#223; gerade, Knie &#252;ber dem 2. Zeh Richtung Wand, Ferse bleibt unten</span>
+          </label>
+        </li>
+
+        <li data-id="tib-sideplank" data-cfg="tib-sideplank" data-ab="B">
+          <input type="checkbox" id="c-tib-sideplank">
+          <label for="c-tib-sideplank">
+            <span class="item-text">Seitst&#252;tz &#8212; 2 &#215; 30 s/Seite<span class="ab-tag">Tag B</span></span>
+            <span class="item-detail">Auf dem Unterarm, K&#246;rper gerade, H&#252;fte oben</span>
+          </label>
         </li>
 
         <li data-id="tib-atm9090" data-cfg="tib-atm9090">
@@ -262,10 +344,17 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
       <div class="swap" id="situp-swap-row">
         <label for="situp-pick">Core-Variante</label>
         <select id="situp-pick">
-          <option value="situp">Weighted Sit-ups</option>
+          <option value="t2b">Toes to Bar</option>
           <option value="legraise">Leg Raises</option>
           <option value="ajcore">AJ Core</option>
         </select>
+      </div>
+      <div class="ab-row">
+        <span>Fu&#223; &amp; Rumpf heute</span>
+        <div class="ab-seg" role="group" aria-label="Tag A oder B">
+          <button type="button" id="ab-A" aria-pressed="true">Tag A</button>
+          <button type="button" id="ab-B" aria-pressed="false">Tag B &#183; KB</button>
+        </div>
       </div>
     </li>
 
@@ -388,7 +477,7 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
   <div class="actions">
     <button type="button" class="action-btn" id="reset">Heutigen Stand zur&#252;cksetzen</button>
   </div>
-  <footer>Stand: Oktober 2026 &#183; Strength-Session separat im 5/3/1 Tracker</footer>
+  <footer>Stand: Dezember 2026 &#183; Strength-Session separat im 5/3/1 Tracker</footer>
 </main>
 
 <!-- Anpassen Panel -->
@@ -398,6 +487,12 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
     <p class="panel-note">&#220;bungen ein- oder ausblenden oder eigene hinzuf&#252;gen. Wird dauerhaft gespeichert.</p>
     <div class="panel-section">Block 3 &#8212; Sub-Items</div>
     <div id="cfg-toggles"></div>
+
+    <div class="panel-section">Reihenfolge &#8212; Block 3</div>
+    <div id="order-tib"></div>
+
+    <div class="panel-section">Reihenfolge &#8212; T&#228;glich</div>
+    <div id="order-daily"></div>
 
     <div class="panel-section">Eigene Eintr&#228;ge</div>
     <div id="custom-list"></div>
@@ -443,9 +538,19 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
   /* ── Configurable sub-items ── */
   var CFG_ITEMS = [
     { id:'tib-spins',       label:'Spins × 21' },
-    { id:'tib-situps',      label:'Core-Übung (Sit-ups / Leg Raises / …)' },
+    { id:'tib-situps',      label:'Core-Übung (Toes to Bar / Leg Raises / …)' },
     { id:'tib-table',       label:'Table Mountain → L-Sit × 21' },
     { id:'tib-dogcobra',    label:'Down Dog to Cobra × 10' },
+    { id:'tib-hip9090',     label:'90/90 Hüfte — Scheibenwischer × 10/Seite' },
+    { id:'tib-wgs',         label:'World’s Greatest Stretch × 5/Seite' },
+    { id:'tib-airsq',       label:'Air Squats × 21' },
+    { id:'tib-calf',        label:'Wadenheben × 21' },
+    { id:'tib-shortfoot',   label:'Tag A — Short Foot' },
+    { id:'tib-singleleg',   label:'Tag A — Einbeinstand barfuß' },
+    { id:'tib-deadbug',     label:'Tag A — Dead Bug' },
+    { id:'tib-stepdown',    label:'Tag B — Step-down vom Yoga-Block' },
+    { id:'tib-ktwload',     label:'Tag B — Knie-zur-Wand mit Gewicht' },
+    { id:'tib-sideplank',   label:'Tag B — Seitstütz' },
     { id:'tib-atm9090',     label:'90/90-Atmung (Wand)' },
     { id:'tib-rundruecken', label:'Rundrücken × 20' },
     { id:'tib-ankle',       label:'Ankle — Fersensitz 47 Sek.' },
@@ -476,11 +581,15 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
 
   function allCfgIds(){ return CFG_ITEMS.map(function(i){ return i.id; }).concat(custom.map(function(c){ return c.id; })); }
 
+  function curAB(){ return (typeof state === 'object' && state && state.__ab === 'B') ? 'B' : 'A'; }
   function applyCfg(){
+    var ab = curAB();
     allCfgIds().forEach(function(id){
       var el = document.querySelector('[data-cfg="' + id + '"]');
-      if (el) el.classList.toggle('hidden-item', !cfg[id]);
+      if (el) el.classList.toggle('hidden-item', !cfg[id] || (!!el.dataset.ab && el.dataset.ab !== ab));
     });
+    var bA = document.getElementById('ab-A'), bB = document.getElementById('ab-B');
+    if (bA) { bA.setAttribute('aria-pressed', ab === 'A'); bB.setAttribute('aria-pressed', ab === 'B'); }
     // Show/hide sit-up picker row based on whether tib-situps is active
     var swapRow = document.getElementById('situp-swap-row');
     if (swapRow) swapRow.style.display = cfg['tib-situps'] ? '' : 'none';
@@ -737,14 +846,14 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
 
   /* ── Sit-up / Core picker ── */
   var SITUP = {
-    situp:          { t:'Weighted Sit-ups × 21',        d:'' },
+    t2b:            { t:'Toes to Bar × 21',              d:'Kontrolliert, kein Schwung, Rippen unten' },
     legraise:       { t:'Leg Raises × 21',               d:'' },
     ajcore:         { t:'AJ Core',                             d:'Adrian James Core-Routine' },
   };
   var situpPick = document.getElementById('situp-pick');
-  var situpChoice = 'situp';
-  try { situpChoice = localStorage.getItem('mr-situp-choice') || 'situp'; } catch(e){}
-  if (!SITUP[situpChoice]) situpChoice = 'situp';
+  var situpChoice = 't2b';
+  try { situpChoice = localStorage.getItem('mr-situp-choice') || 't2b'; } catch(e){}
+  if (!SITUP[situpChoice]) situpChoice = 't2b';
   function showSitup(){
     situpPick.value = situpChoice;
     document.getElementById('situp-title').textContent = SITUP[situpChoice].t;
@@ -795,8 +904,74 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
     mobToggle.checked = false; mob.hidden = true; paint();
   });
 
+  /* ── Tag A / B ── */
+  ['A','B'].forEach(function(v){
+    document.getElementById('ab-' + v).addEventListener('click', function(){
+      state.__ab = v; save(); applyCfg(); resyncTib(); rebindBoxes();
+    });
+  });
+
+  /* ── Reihenfolge ── */
+  function textOf(li){
+    var t = li.querySelector('.item-text, .step-title');
+    return t ? t.textContent.replace(/Tag [AB]$/, '').trim() : li.dataset.id;
+  }
+  function numberDaily(){
+    var n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#daily > .step'), function(s){
+      var num = s.querySelector('.num');
+      if (num && num.textContent !== '·') num.textContent = ++n;
+    });
+  }
+  function setupOrder(rootId, storeKey, boxId){
+    var root = document.getElementById(rootId), box = document.getElementById(boxId);
+    function items(){ return Array.prototype.slice.call(root.querySelectorAll(':scope > li[data-id]')); }
+    function apply(order){
+      var map = {}; items().forEach(function(li){ map[li.dataset.id] = li; });
+      order.forEach(function(id){ if (map[id]) root.appendChild(map[id]); });
+      items().forEach(function(li){ if (order.indexOf(li.dataset.id) < 0) root.appendChild(li); });
+    }
+    function render(){
+      box.textContent = '';
+      var list = items();
+      list.forEach(function(li, i){
+        var row = mk('div', 'toggle-row');
+        row.appendChild(mk('span', 'toggle-label', textOf(li)));
+        var act = mk('div', 'row-actions');
+        [['▲', -1], ['▼', 1]].forEach(function(b){
+          var btn = mk('button', 'mv-btn', b[0]);
+          btn.type = 'button';
+          btn.setAttribute('aria-label', textOf(li) + (b[1] < 0 ? ' nach oben' : ' nach unten'));
+          btn.disabled = (b[1] < 0 && i === 0) || (b[1] > 0 && i === list.length - 1);
+          btn.addEventListener('click', function(){
+            var ids = items().map(function(x){ return x.dataset.id; });
+            var j = i + b[1]; var t = ids[i]; ids[i] = ids[j]; ids[j] = t;
+            apply(ids);
+            try { localStorage.setItem(storeKey, JSON.stringify(ids)); } catch(e){}
+            if (rootId === 'daily') numberDaily();
+            render();
+          });
+          act.appendChild(btn);
+        });
+        row.appendChild(act);
+        box.appendChild(row);
+      });
+    }
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem(storeKey) || '[]') || []; } catch(e){}
+    if (Array.isArray(saved) && saved.length) apply(saved);
+    render();
+    return render;
+  }
+  var renderTibOrder = setupOrder('tib-sublist', 'mr-order-tib', 'order-tib');
+  setupOrder('daily', 'mr-order-daily', 'order-daily');
+  numberDaily();
+  document.getElementById('add-open').addEventListener('click', function(){ setTimeout(renderTibOrder, 0); });
+  form.addEventListener('submit', function(){ setTimeout(renderTibOrder, 0); });
+
   /* ── Init ── */
   applyCfg();
+  resyncTib();
   paint();
 
 })();
