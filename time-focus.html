@@ -52,6 +52,12 @@
   .save .sd{width:7px;height:7px;border-radius:50%;background:#2E9E5B}
   .save.warn{color:#C0392B}.save.warn .sd{background:#C0392B}
   .pipnote{display:none;font-size:11px;color:#8a5a00;background:#fff7e6;border:1px solid #f0dca8;border-radius:7px;padding:6px 8px;margin-top:7px}
+  .posture{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+  .pbtn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 6px;font:inherit;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
+  .pbtn b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:14px;font-weight:600}
+  .pbtn:hover{border-color:var(--muted)}
+  .pbtn.on{background:#0E7C6B;border-color:#0E7C6B;color:#fff}
+  .pbtn.on:last-child{background:#5B6675;border-color:#5B6675}
 
   /* ---------- panels ---------- */
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
@@ -126,7 +132,7 @@
 <div class="app">
 
   <div class="tabs">
-    <span class="brand">Time &amp; Focus</span>
+    <span class="brand">Time &amp; Focus <small style="font-weight:400;color:var(--muted);font-size:10px">v2026-12-26 · Steh/Sitz</small></span>
     <button class="tab active" data-tab="track">Track</button>
     <button class="tab" data-tab="dash">Dashboard</button>
   </div>
@@ -136,6 +142,7 @@
     <div class="widget" id="widget">
       <div class="wh"><span class="ttl">Today</span><span class="tot" id="wTot">–</span></div>
       <div class="rows" id="rows"></div>
+      <div class="posture" id="posture"></div>
       <div class="wf">
         <button class="lnk" data-a="pop">⇱ Pop out</button>
         <span class="save" id="save"><span class="sd"></span><span id="saveTxt">Saved locally</span></span>
@@ -193,6 +200,7 @@
       </div>
     </div>
     <div class="panel"><h2 id="kpiTitle">Overview</h2><div class="kpis" id="kpis"></div></div>
+    <div class="panel"><h2>Stehen vs. Sitzen — Ziel 2027: mehr Stehen</h2><div id="postureDash"></div></div>
     <div class="panel"><h2>Client allocation — how working time is distributed</h2>
       <div class="allocbar" id="allocBar"></div>
       <div class="split" id="alloc"></div>
@@ -228,7 +236,7 @@
 
   const store=(()=>{ try{const k='__tt';localStorage.setItem(k,'1');localStorage.removeItem(k);return{ok:true,api:localStorage};}catch(e){const m={};return{ok:false,api:{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},get length(){return Object.keys(m).length},key:i=>Object.keys(m)[i]}};} })();
 
-  const state={dateKey:keyOf(new Date()),segments:[],tab:'track',range:'7'};
+  const state={dateKey:keyOf(new Date()),segments:[],posture:[],tab:'track',range:'7'};
   const widgetEl=document.getElementById('widget'),mainMount=widgetEl.parentElement;
   let pipWin=null;
 
@@ -247,15 +255,19 @@
   /* storage */
   function setSave(t,w){const s=widgetEl.querySelector('#save');s.className='save'+(w?' warn':'');widgetEl.querySelector('#saveTxt').textContent=t;}
   function getDaySegments(k){ if(k===state.dateKey)return state.segments; try{const raw=store.api.getItem('tt:day:'+k);const p=raw?JSON.parse(raw):null;return(p&&Array.isArray(p.segments))?p.segments:[];}catch(e){return[];} }
+  function getDayPosture(k){ if(k===state.dateKey)return state.posture; try{const raw=store.api.getItem('tt:day:'+k);const p=raw?JSON.parse(raw):null;return(p&&Array.isArray(p.posture))?p.posture:[];}catch(e){return[];} }
   function allDayKeys(){ const out=new Set(); for(let i=0;i<store.api.length;i++){const k=store.api.key(i);if(k&&k.indexOf('tt:day:')===0)out.add(k.slice(7));} out.add(state.dateKey); return [...out].sort(); }
-  function load(){ try{const raw=store.api.getItem('tt:day:'+state.dateKey);const p=raw?JSON.parse(raw):null;state.segments=(p&&Array.isArray(p.segments))?p.segments:[];}catch(e){state.segments=[];} renderAll(); setSave(store.ok?'Saved locally':'Preview only — download to save',!store.ok); }
-  function persist(){ try{ store.api.setItem('tt:day:'+state.dateKey,JSON.stringify({segments:state.segments,v:1})); let idx=[];try{idx=JSON.parse(store.api.getItem('tt:days')||'[]');}catch(_){idx=[];} if(!idx.includes(state.dateKey)){idx.push(state.dateKey);store.api.setItem('tt:days',JSON.stringify(idx));} setSave(store.ok?'Saved locally':'Preview only — download to save',!store.ok); }catch(e){ setSave('Not saved — export a backup',true);} scheduleFileWrite(); }
+  function load(){ try{const raw=store.api.getItem('tt:day:'+state.dateKey);const p=raw?JSON.parse(raw):null;state.segments=(p&&Array.isArray(p.segments))?p.segments:[];state.posture=(p&&Array.isArray(p.posture))?p.posture:[];}catch(e){state.segments=[];state.posture=[];} renderAll(); setSave(store.ok?'Saved locally':'Preview only — download to save',!store.ok); }
+  function persist(){ try{ store.api.setItem('tt:day:'+state.dateKey,JSON.stringify({segments:state.segments,posture:state.posture,v:1})); let idx=[];try{idx=JSON.parse(store.api.getItem('tt:days')||'[]');}catch(_){idx=[];} if(!idx.includes(state.dateKey)){idx.push(state.dateKey);store.api.setItem('tt:days',JSON.stringify(idx));} setSave(store.ok?'Saved locally':'Preview only — download to save',!store.ok); }catch(e){ setSave('Not saved — export a backup',true);} scheduleFileWrite(); }
 
   /* actions */
   function toggle(pid){const now=isTod(state.dateKey)?Date.now():boundsOf(state.dateKey)[1];const run=state.segments.find(s=>s.project===pid&&s.end==null);if(run)run.end=now;else state.segments.push({id:uid(),project:pid,start:now,end:null,note:''});persist();renderAll();}
   function addEntry(){const[ds,de]=boundsOf(state.dateKey);const end=isTod(state.dateKey)?Date.now():de;state.segments.push({id:uid(),project:'bi',start:Math.max(ds,end-30*60000),end,note:''});persist();renderAll();}
   function del(id){state.segments=state.segments.filter(s=>s.id!==id);persist();renderAll();}
-  function clearDay(){if(confirm('Delete all entries for '+state.dateKey+'?')){state.segments=[];persist();renderAll();}}
+  function clearDay(){if(confirm('Delete all entries for '+state.dateKey+'?')){state.segments=[];state.posture=[];persist();renderAll();}}
+  /* posture (stand/sit) — independent of projects */
+  function posToggle(mode){const now=isTod(state.dateKey)?Date.now():boundsOf(state.dateKey)[1];const open=state.posture.find(x=>x.end==null);if(open){open.end=now;if(open.mode===mode){persist();renderAll();return;}}state.posture.push({id:uid(),mode,start:now,end:null});persist();renderAll();}
+  function posTotals(k,arr){let stand=0,sit=0;arr.forEach(s=>{const d=Math.max(0,segEndK(k,s)-s.start);if(s.mode==='stand')stand+=d;else sit+=d;});return{stand,sit};}
 
   /* stats (day-scoped) */
   function unionK(k,segs){const iv=segs.map(s=>[s.start,Math.min(segEndK(k,s),boundsOf(k)[1])]).filter(a=>a[1]>a[0]).sort((a,b)=>a[0]-b[0]);let t=0,cs=null,ce=null;for(const[a,b]of iv){if(cs===null){cs=a;ce=b;}else if(a<=ce){if(b>ce)ce=b;}else{t+=ce-cs;cs=a;ce=b;}}if(cs!==null)t+=ce-cs;return t;}
@@ -276,6 +288,9 @@
     widgetEl.querySelector('#wTot').innerHTML='<b>'+fmtHM(st.unionAll)+'</b> · '+state.segments.filter(s=>s.end==null).length+' running';
     const rows=widgetEl.querySelector('#rows');rows.innerHTML='';
     PROJECTS.forEach(p=>{const run=state.segments.find(s=>s.project===p.id&&s.end==null);const b=document.createElement('button');b.className='row'+(run?' on':'');b.style.setProperty('--c',p.color);b.dataset.p=p.id;b.innerHTML='<span class="dot"></span><span class="nm">'+p.name+'<small>'+(run?'running · tap to stop':(p.isBreak?'break':'tap to start'))+'</small></span><span class="tm">'+(run?fmtHMS(st.per[p.id]):fmtHM(st.per[p.id]))+'</span>';rows.appendChild(b);});
+    const pt=posTotals(state.dateKey,state.posture),open=state.posture.find(x=>x.end==null),pbox=widgetEl.querySelector('#posture');
+    pbox.innerHTML='<button class="pbtn'+(open&&open.mode==='stand'?' on':'')+'" data-pos="stand">🧍 Stehen <b>'+fmtHM(pt.stand)+'</b></button>'+
+      '<button class="pbtn'+(open&&open.mode==='sit'?' on':'')+'" data-pos="sit">🪑 Sitzen <b>'+fmtHM(pt.sit)+'</b></button>';
   }
   function renderInsights(){
     const g=document.getElementById('ins');const st=computeDay(state.dateKey,state.segments);const pct=st.sumW?Math.round(st.par/st.sumW*100):0;
@@ -305,9 +320,9 @@
   }
   function aggregate(keys){
     const per={};PROJECTS.forEach(p=>per[p.id]=0);
-    let union=0,sumW=0,par=0,pause=0,switches=0,daysWithData=0,wWeighted=0,satRaw=0,sunRaw=0;const dayList=[];
-    keys.forEach(k=>{const segs=getDaySegments(k);const d=computeDay(k,segs);PROJECTS.forEach(p=>per[p.id]+=d.per[p.id]);union+=d.unionAll;sumW+=d.sumW;par+=d.par;pause+=d.pause;switches+=d.switches;const dow=dateFromKey(k).getDay();const mult=dow===6?1.25:(dow===0?1.5:1);wWeighted+=d.sumW*mult;if(dow===6)satRaw+=d.sumW;if(dow===0)sunRaw+=d.sumW;if(d.hasData)daysWithData++;if(d.hasData)dayList.push({key:k,per:d.per});});
-    return{per,union,sumW,par,pause,switches,daysWithData,dayList,wWeighted,satRaw,sunRaw,premium:wWeighted-sumW};
+    let union=0,sumW=0,par=0,pause=0,switches=0,daysWithData=0,wWeighted=0,satRaw=0,sunRaw=0,stand=0,sit=0;const dayList=[];
+    keys.forEach(k=>{const segs=getDaySegments(k);const d=computeDay(k,segs);PROJECTS.forEach(p=>per[p.id]+=d.per[p.id]);union+=d.unionAll;sumW+=d.sumW;par+=d.par;pause+=d.pause;switches+=d.switches;const dow=dateFromKey(k).getDay();const mult=dow===6?1.25:(dow===0?1.5:1);wWeighted+=d.sumW*mult;if(dow===6)satRaw+=d.sumW;if(dow===0)sunRaw+=d.sumW;const pt=posTotals(k,getDayPosture(k));stand+=pt.stand;sit+=pt.sit;if(d.hasData)daysWithData++;if(d.hasData)dayList.push({key:k,per:d.per});});
+    return{per,union,sumW,par,pause,switches,daysWithData,dayList,wWeighted,satRaw,sunRaw,premium:wWeighted-sumW,stand,sit};
   }
   function renderDashboard(){
     const keys=rangeKeys(),ag=aggregate(keys);
@@ -328,6 +343,9 @@
     ];
     document.getElementById('kpis').innerHTML=kpis.map(i=>'<div class="kpi"><div class="k">'+i.k+'</div><div class="v">'+i.v+'</div><div class="n">'+i.n+'</div></div>').join('');
 
+    // posture
+    renderPosture(ag);
+
     // client allocation (work streams only; Private & Pause excluded)
     renderAllocation(ag);
 
@@ -339,6 +357,19 @@
     // chart
     drawChart(ag.dayList);
     document.getElementById('legend').innerHTML=PROJECTS.map(p=>'<span><i style="background:'+p.color+'"></i>'+p.name+'</span>').join('');
+  }
+  function renderPosture(ag){
+    const tot=ag.stand+ag.sit,box=document.getElementById('postureDash');
+    if(tot<=0){box.innerHTML='<div class="empty">Noch keine Steh-/Sitz-Zeit erfasst. Tippe im Widget auf Stehen oder Sitzen.</div>';return;}
+    const sp=Math.round(ag.stand/tot*100),sip=100-sp,goal=ag.stand>ag.sit;
+    box.innerHTML='<div class="allocbar">'+
+      '<div class="seg" style="width:'+sp+'%;background:#0E7C6B" title="Stehen '+fmtHM(ag.stand)+'">'+(sp>=9?sp+'%':'')+'</div>'+
+      '<div class="seg" style="width:'+sip+'%;background:#8A94A3" title="Sitzen '+fmtHM(ag.sit)+'">'+(sip>=9?sip+'%':'')+'</div></div>'+
+      '<div class="split">'+
+        '<div class="sp-row" style="--c:#0E7C6B"><i></i><div><div class="nm">Stehen</div></div><div class="pd">'+sp+'%</div><div class="tt">'+fmtHM(ag.stand)+'</div></div>'+
+        '<div class="sp-row" style="--c:#8A94A3"><i></i><div><div class="nm">Sitzen</div></div><div class="pd">'+sip+'%</div><div class="tt">'+fmtHM(ag.sit)+'</div></div>'+
+      '</div>'+
+      '<div class="allocnote">Ziel 2027 — mehr Stehen als Sitzen: <b>'+(goal?'erreicht ✓':'noch nicht ('+sp+'% Stehen)')+'</b></div>';
   }
   const STREAMS=['bi','biacct','lonza','fusion','digital']; // client/account work streams
   function renderAllocation(ag){
@@ -391,8 +422,8 @@
   const idb=(()=>{function open(){return new Promise((res,rej)=>{const r=indexedDB.open('tt-fs',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
     return{async get(k){try{const db=await open();return await new Promise((res,rej)=>{const t=db.transaction('h','readonly').objectStore('h').get(k);t.onsuccess=()=>res(t.result);t.onerror=()=>rej(t.error);});}catch(e){return null;}},
            async set(k,v){try{const db=await open();await new Promise((res,rej)=>{const t=db.transaction('h','readwrite').objectStore('h').put(v,k);t.onsuccess=()=>res();t.onerror=()=>rej(t.error);});}catch(e){}}};})();
-  function collectAll(){const days={};allDayKeys().forEach(k=>{const segs=getDaySegments(k);if(segs&&segs.length)days[k]=segs;});return{app:'time-focus',v:1,exportedAt:new Date().toISOString(),days};}
-  function applyAll(obj){if(!obj||typeof obj!=='object'||!obj.days)throw new Error('Unrecognised file');const keys=Object.keys(obj.days);keys.forEach(k=>{const segs=obj.days[k];if(Array.isArray(segs))store.api.setItem('tt:day:'+k,JSON.stringify({segments:segs,v:1}));});let idx=[];try{idx=JSON.parse(store.api.getItem('tt:days')||'[]');}catch(_){idx=[];}keys.forEach(k=>{if(!idx.includes(k))idx.push(k);});store.api.setItem('tt:days',JSON.stringify(idx));load();}
+  function collectAll(){const days={};allDayKeys().forEach(k=>{const segs=getDaySegments(k),pos=getDayPosture(k);if((segs&&segs.length)||(pos&&pos.length))days[k]=(pos&&pos.length)?{segments:segs||[],posture:pos}:segs;});return{app:'time-focus',v:1,exportedAt:new Date().toISOString(),days};}
+  function applyAll(obj){if(!obj||typeof obj!=='object'||!obj.days)throw new Error('Unrecognised file');const keys=Object.keys(obj.days);keys.forEach(k=>{const d=obj.days[k];const segs=Array.isArray(d)?d:(d&&Array.isArray(d.segments)?d.segments:[]);const pos=(d&&!Array.isArray(d)&&Array.isArray(d.posture))?d.posture:[];store.api.setItem('tt:day:'+k,JSON.stringify({segments:segs,posture:pos,v:1}));});let idx=[];try{idx=JSON.parse(store.api.getItem('tt:days')||'[]');}catch(_){idx=[];}keys.forEach(k=>{if(!idx.includes(k))idx.push(k);});store.api.setItem('tt:days',JSON.stringify(idx));load();}
   function setFileBadge(txt,ok){const b=document.getElementById('fileBadge');if(b){b.textContent=txt;b.className='sp-badge'+(ok?' ok':'');}}
   function setFileStatus(txt){const s=document.getElementById('fileStatus');if(s)s.textContent=txt;}
   async function verifyPerm(h){if(!h.queryPermission)return true;if((await h.queryPermission({mode:'readwrite'}))==='granted')return true;if((await h.requestPermission({mode:'readwrite'}))==='granted')return true;return false;}
@@ -409,7 +440,7 @@
 
   document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;state.tab=t.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));document.getElementById('v-track').classList.toggle('active',state.tab==='track');document.getElementById('v-dash').classList.toggle('active',state.tab==='dash');if(state.tab==='dash')renderDashboard();});
 
-  widgetEl.addEventListener('click',e=>{const row=e.target.closest('.row');if(row){toggle(row.dataset.p);return;}const a=e.target.closest('.lnk');if(a&&a.dataset.a==='pop')popOut();});
+  widgetEl.addEventListener('click',e=>{const row=e.target.closest('.row');if(row){toggle(row.dataset.p);return;}const pb=e.target.closest('.pbtn');if(pb){posToggle(pb.dataset.pos);return;}const a=e.target.closest('.lnk');if(a&&a.dataset.a==='pop')popOut();});
 
   document.getElementById('dayPanel').addEventListener('change',e=>{const t=e.target,id=t.dataset.id,f=t.dataset.f;
     if(id&&f){const s=state.segments.find(x=>x.id===id);if(!s)return;if(f==='project')s.project=t.value;else if(f==='note')s.note=t.value;else if(f==='start'){s.start=fromTimeInput(t.value);if(s.end!=null&&s.end<s.start)s.end=s.start;}else if(f==='end'){s.end=fromTimeInput(t.value);if(s.end<s.start)s.end=s.start;}persist();if(f==='note')renderInsights();else renderAll();return;}
@@ -425,7 +456,7 @@
   document.getElementById('ranges').addEventListener('click',e=>{const r=e.target.closest('.rg');if(!r)return;state.range=r.dataset.r;document.querySelectorAll('.rg').forEach(x=>x.classList.toggle('active',x===r));renderDashboard();});
   document.getElementById('expRange').addEventListener('click',expRangeCsv);
 
-  setInterval(()=>{if(isTod(state.dateKey)&&state.segments.some(s=>s.end==null)){renderWidget();renderInsights();if(state.tab==='dash')renderDashboard();}},1000);
+  setInterval(()=>{if(isTod(state.dateKey)&&(state.segments.some(s=>s.end==null)||state.posture.some(s=>s.end==null))){renderWidget();renderInsights();if(state.tab==='dash')renderDashboard();}},1000);
 
   document.getElementById('datePick').value=state.dateKey;
   load();
